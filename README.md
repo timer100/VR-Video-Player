@@ -1,37 +1,56 @@
 # VR "Magic Window" Video Player
 
-A standalone, local WebGL VR video player. Plays 360° equirectangular video files (`.mp4`, `.mkv`) by simply dragging them into the window.
+A standalone, local WebGL VR video player. It allows you to play 360° equirectangular video files (`.mp4`, `.mkv`) on a 2D screen by simply dragging them into the window.
 
 ## Features
 
-- **Drag & Drop**: No upload needed. Plays local files instantly.
-- **360° Interaction**: Click and drag to look around.
+- **Drag & Drop**: No upload needed. Plays local files instantly using browser Blob URLs.
+- **360° Interaction**: Click and drag to look around the scene.
 - **Controls**:
-  - **Zoom**: Scroll wheel.
-  - **Play/Pause**: Spacebar, Click (video), or HUD Button.
+  - **Zoom**: Mouse scroll wheel.
+  - **Play/Pause**: Spacebar, Click video.
   - **Back to Menu**: 'X' button.
-  - **Fullscreen**: Toggle support.
 
 ## Prerequisites
-- Node.js (v16+)
 
-## Installation
-```bash
-npm install
-```
+- [Node.js](https://nodejs.org/)
+- [Git](https://git-scm.com/)
 
-## Run (Dev Mode)
-Runs the web version in browser (note: some Electron features might be mocked or unavailable).
+## Installation (For Developers)
+
+If you want to modify the code or run it locally, follow these steps:
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/timer100/VR-Video-Player.git
+   cd VR-Video-Player
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+## Usage
+
+### Run in Development Mode
+Starts the local web server. 
 ```bash
 npm run dev
 ```
 
-## Build (Desktop App)
+### Build for Web
+Creates a production-ready web folder
+```bash
+npm run build
+```
+
+### Build for Desktop
 Builds the standalone `.exe` for Windows.
 ```bash
 npm run electron:build
 ```
-Output will be in `release/win-unpacked/VR 360 Player.exe` (or `setup` if configured).
+Output will be in `release/win-unpacked/VR 360 Player.exe`.
 
 ## License
 MIT
