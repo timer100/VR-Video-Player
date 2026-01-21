@@ -1,0 +1,210 @@
+:root {
+  --bg-color: #050505;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --accent-color: #00f0ff;
+  /* Cyan for Sci-Fi feel */
+  --accent-glow: rgba(0, 240, 255, 0.5);
+  --glass-bg: rgba(20, 20, 30, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  overflow: hidden;
+  /* Prevent scrolling on the 3D view */
+  user-select: none;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+/* Canvas Container */
+.canvas-container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+/* Drag & Drop Zone */
+.drop-zone-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%);
+  z-index: 10;
+  transition: opacity 0.5s ease;
+}
+
+.drop-zone {
+  border: 2px dashed var(--text-secondary);
+  border-radius: 20px;
+  padding: 4rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  max-width: 500px;
+  width: 90%;
+}
+
+.drop-zone:hover,
+.drop-zone.active {
+  border-color: var(--accent-color);
+  background: rgba(0, 240, 255, 0.1);
+  box-shadow: 0 0 30px var(--accent-glow);
+  transform: scale(1.02);
+}
+
+.drop-icon {
+  width: 64px;
+  height: 64px;
+  color: var(--accent-color);
+  margin-bottom: 1rem;
+}
+
+.drop-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.drop-subtext {
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+/* UI Overlay - HUD */
+.hud-trigger-zone {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  /* Area to hover to reveal controls */
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  /* Let clicks pass through if not on the HUD itself */
+}
+
+.hud-overlay {
+  /* Remove absolute positioning relative to screen, now inside trigger zone */
+  position: relative;
+  bottom: 40px;
+  width: 90%;
+  max-width: 800px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+  /* Auto-hide logic */
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: auto;
+  /* Re-enable pointer events for the controls */
+}
+
+/* Show when hovering the trigger zone */
+.hud-trigger-zone:hover .hud-overlay,
+.hud-overlay:hover {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hud-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.hud-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--accent-color);
+  transform: scale(1.1);
+}
+
+.hud-btn.primary {
+  background: var(--accent-color);
+  color: #000;
+}
+
+.hud-btn.primary:hover {
+  background: #fff;
+  box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.progress-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent-color);
+  box-shadow: 0 0 10px var(--accent-glow);
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+.time-display {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.reset-btn-container {
+  display: flex;
+  align-items: center;
+  border-left: 1px solid var(--glass-border);
+  padding-left: 20px;
+}
