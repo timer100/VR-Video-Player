@@ -18,8 +18,6 @@ A standalone, local WebGL VR video player. It allows you to play 360° equirecta
 
 ## Installation (For Developers)
 
-If you want to modify the code or run it locally, follow these steps:
-
 1. **Clone the repository**
    ```bash
    git clone https://github.com/timer100/VR-Video-Player.git
@@ -40,7 +38,7 @@ npm run dev
 ```
 
 ### Build for Web
-Creates a production-ready web folder
+Creates a web folder
 ```bash
 npm run build
 ```
